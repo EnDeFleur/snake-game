@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Змейка — Snake</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="title">Змейка</h1>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">Счёт</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Рекорд</span>
+          <span class="stat-value" id="highScore">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+        <!-- Приветственный экран -->
+        <div class="overlay" id="welcomeScreen">
+          <div class="overlay-content">
+            <h2>Добро пожаловать!</h2>
+            <p>Собирай еду, расти и не врезайся в стены и себя.</p>
+            <button class="btn btn-primary" id="startBtn">Начать игру</button>
+            <p class="hint">
+              Управление: <strong>стрелки</strong> или <strong>WASD</strong>.
+              На мобильных — кнопки ниже поля.
+            </p>
+          </div>
+        </div>
+
+        <!-- Экран окончания игры -->
+        <div class="overlay hidden" id="gameOverScreen">
+          <div class="overlay-content">
+            <h2>Игра окончена</h2>
+            <div class="final-stats">
+              <div class="final-row"><span>Счёт:</span> <strong id="finalScore">0</strong></div>
+              <div class="final-row"><span>Длина змейки:</span> <strong id="finalLength">0</strong></div>
+              <div class="final-row"><span>Рекорд:</span> <strong id="finalHighScore">0</strong></div>
+              <div class="final-row" id="newRecordRow"><span class="new-record">🏆 Новый рекорд!</span></div>
+            </div>
+            <button class="btn btn-primary" id="restartBtn">Играть снова</button>
+          </div>
+        </div>
+
+        <!-- Экран паузы -->
+        <div class="overlay hidden" id="pauseScreen">
+          <div class="overlay-content">
+            <h2>Пауза</h2>
+            <button class="btn btn-primary" id="resumeBtn">Продолжить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button class="btn btn-secondary" id="pauseBtn">Пауза</button>
+      </div>
+
+      <div class="touch-controls" id="touchControls">
+        <div class="touch-row">
+          <button class="touch-btn" data-dir="up">▲</button>
+        </div>
+        <div class="touch-row">
+          <button class="touch-btn" data-dir="left">◀</button>
+          <button class="touch-btn" data-dir="down">▼</button>
+          <button class="touch-btn" data-dir="right">▶</button>
+        </div>
+      </div>
+
+      <footer class="app-footer">
+        <p>Стрелки / WASD — движение · P или Esc — пауза · Пробел — старт и рестарт</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
